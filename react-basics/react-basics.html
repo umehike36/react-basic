@@ -1,0 +1,479 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>React Basics</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    } */
+
+    .product {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: auto 10px;
+    }
+
+    .productCard {
+      height: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: gainsboro;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .img {
+      width: 100%;
+      height: 250px;
+      border-bottom: 1px solid #000;
+    }
+
+    .productDetail {
+      padding: 10px;
+    }
+
+    .title {
+      font-size: 20px;
+      text-align: center;
+      padding-bottom: 5px;
+    }
+
+    .delPrice {
+      font-size: 13px;
+      font-weight: 400;
+      color: crimson;
+    }
+
+    .discountPrice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: aliceblue;
+      padding: 10px;
+      margin: 5px;
+    }
+
+    .btn {
+      width: 100%;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px;
+      margin-top: 10px;
+      background-color: pink;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn:hover {
+      background-color: rgba(253, 178, 190, 0.911);
+    }
+
+    .inputFluid {
+      width: 50%;
+      font-size: 15px;
+      font-family: 'Courier New', Courier, monospace;
+      padding: 10px 20px;
+      margin-top: 20px;
+      margin-left: 20px;
+      outline: none;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .reset,
+    .example {
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px;
+      margin-top: 10px;
+      margin: 5px;
+      background-color: pink;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .currentText {
+      width: 50%;
+      height: 30px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: cadetblue;
+      padding: 0 20px;
+      margin: 20px;
+      background-color: pink;
+    }
+
+    .onBtn {
+      font-size: 15px;
+      font-weight: 500;
+      color: aliceblue;
+      background: green;
+      padding: 10px 15px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .ofBtn {
+      font-size: 15px;
+      font-weight: 500;
+      color: aliceblue;
+      background: red;
+      padding: 10px 15px;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .subHeading {
+      font-size: 25px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .form {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inputText,
+    .inputPassword {
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .passwordSection {
+      height: 35px;
+      margin-bottom: 10px;
+    }
+
+    .hideBtn {
+      font-size: 10px;
+      padding: 8px 5px;
+      margin-left: 5px;
+      border: none;
+      border-radius: 3px;
+      background-color: saddlebrown;
+      color: white;
+      cursor: pointer;
+    }
+
+    .loginBtn,
+    .signUpBtn {
+      font-size: 10px;
+      padding: 8px 10px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 3px;
+      background-color: rgb(46, 123, 238);
+      color: white;
+      cursor: pointer;
+    }
+
+    .countBtn {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background-color: rgb(222, 222, 222);
+    }
+
+    .countBtn button {
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 5px 10px;
+      color: white;
+      background-color: rgb(25 135 84);
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="js-container"></div>
+  <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+  <script type="text/babel">
+    const productCost = 10 + 8 * 2;
+    const shippingCost = 5;
+
+    const product = (
+      <div>
+        <>
+          <h2> Cotton socks </h2>
+          <p> Price: $10 </p>
+          <p> 2 T-shirts: $8 </p>
+          <button> Add to Cart </button>
+        </>
+      </div>
+    );
+
+    const order = (
+      <div>
+        <>
+          <h2> Order </h2>
+          <p> Product cost: ${productCost}</p>
+          <p> Shipping cost: ${shippingCost}</p>
+          <p> Total cost: ${productCost + shippingCost}</p>
+        </>
+      </div>
+    );
+
+    const Day = () => {
+      const [time, setTime] = React.useState(
+        dayjs().format("HH:mm:ss")
+      );
+
+      React.useEffect(() => {
+        setInterval(() => {
+          setTime(dayjs().format("HH:mm:ss"))
+        }, 1000)
+      }, [time])
+
+
+      return (
+        <>
+          <p>Current time:{time}</p>
+        </>
+      )
+    }
+
+    const LoginForm = () => {
+      const [isShow, setIsShow] = React.useState(false)
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+      }
+
+      return (
+        <>
+          <h2 className="subHeading">Hello, welcome to my website </h2>
+          <form onSubmit={handleSubmit} className="form">
+            <input
+              type="text"
+              placeholder="Email"
+              className="inputText"
+            />
+            <div className="passwordSection">
+              <input
+                type={isShow ? "text" : "password"}
+                placeholder="password"
+                className="inputPassword"
+              />
+              <button onClick={() => setIsShow((prev) => !prev)} className="hideBtn"> Show </button>
+            </div>
+            <div>
+              <button type="submit" className="loginBtn"> Login </button>
+              <button className="signUpBtn"> Sign up </button>
+            </div>
+          </form>
+        </>
+      )
+    }
+
+    const ProductDetails = ({ title, price, discount, imageSrc }) => {
+      const [isOpen, setIsOPen] = React.useState(false)
+
+      const handleClick = () => {
+        setIsOPen(true)
+        console.log("clicked")
+      }
+      return (
+        <div className="productCard">
+          <img className="img" src={imageSrc} width="100 " />
+          <div className="productDetail">
+            <div className="price">
+              <h3 className="title">{title}</h3>
+              {!discount ? (
+                <p> Price: <strong>{price}</strong> </p>
+              ) : (
+                <>
+                  <del className="delPrice"><p> Price: {price} </p> </del>
+                  <p className="discountPrice"> Discount Price: <span><strong>{discount}</strong></span> </p>
+                </>
+              )}
+            </div>
+            <div className="addToCart">
+              <button
+                className="btn"
+                onClick={handleClick}
+              > {isOpen ? "Comfirm ✅" : "Add to Cart"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )
+    }
+
+    const Button = () => {
+      const [count, setCount] = React.useState(0);
+      const buttonRef = React.useRef();
+
+      function increaseCount() {
+        setCount(count + 1);
+      }
+
+      function resetCount() {
+        setCount(0);
+      }
+
+      function autoClick() {
+        setInterval(() => {
+          const buttonElem = buttonRef.current;
+          if (buttonElem) {
+            buttonElem.click();
+          }
+        }, 1000);
+      }
+
+      return (
+        <div className="countBtn">
+          <button
+            onClick={increaseCount}
+            ref={buttonRef}
+          >
+            Clicked {count} {count === 1 ? 'time' : 'times'}
+          </button>
+          <button onClick={resetCount}>
+            Reset
+          </button>
+          <button onClick={autoClick}>
+            Auto Click
+          </button>
+        </div>
+      );
+    }
+
+    const SearchBar = () => {
+      const [text, setText] = React.useState("")
+
+
+      return (
+        <>
+          <input
+            className="inputFluid"
+            type="text"
+            value={text}
+            placeholder="Type a name here"
+            onChange={(e) => setText(e.target.value)}
+          />
+          <button
+            className="reset"
+            onClick={() => setText("")}
+          > Reset </button>
+          <button
+            className="example"
+            onClick={() => setText("Joseph")}
+          > Example </button>
+          <p className="currentText">Hello {text} </p>
+        </>
+      )
+    }
+
+    const Switch = () => {
+      const [isButtonOn, setIsButtonOn] = React.useState(true)
+      return (
+        <>
+          <button onClick={() => setIsButtonOn((prev) => !prev)} className={isButtonOn ? "onBtn" : "ofBtn"}> {isButtonOn ? "ON" : "OFF"} </button>
+        </>
+      )
+    }
+
+    const App = () => {
+      return (
+        <>
+          {/* <div className="product">
+            <ProductDetails
+              imageSrc="/cotton-socks.png" title="Cotton sock"
+              price="$10.90"
+              discount="$8.99"
+            />
+            <ProductDetails
+              imageSrc="/tennis-balls.png" title="Tennis balls"
+              price="$6.00"
+              discount="$5.27"
+            />
+            <ProductDetails
+              imageSrc="/plain-t-shirt.png" title="Plain T-Shirt"
+              price="$7.99"
+              discount="$5.67"
+            />
+          </div>
+          <SearchBar />*/}
+          {/* <Switch /> */}
+          <Button />
+        </>
+      )
+    }
+
+    // const Clock = () => {
+    // const [time, setTime] = React.useState(dayjs().format("HH:mm:ss"));
+
+    // React.useEffect(() => {
+    //   const timer = setInterval(() => {
+    //     setTime(dayjs().format("HH:mm:ss"));
+    //   }, 1000);
+
+    //   return () => clearInterval(timer);
+    // }, []);
+
+    // return (
+    //   <div>
+    //     <p>{time}</p>
+    //   </div>
+    // );
+    // };
+
+    // const clock = setInterval(() => {
+    //   const timer = <p>Current time: {dayjs().format("HH:mm:ss")}</p>;
+    //   root.render(timer);
+    // }, 1000);
+
+    const container = document.querySelector(".js-container");
+    const root = ReactDOM.createRoot(container);
+    root.render(
+      <>
+        {<App />}
+      </>,
+    );
+  </script>
+</body>
+
+</html>
+
+</html>
