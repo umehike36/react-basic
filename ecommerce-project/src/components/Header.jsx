@@ -9,7 +9,7 @@ import "./Header.css";
 export function Header({ cart }) {
   let totalQuantity = 0;
 
-  cart.forEech((cartItem) => {
+  cart.forEach((cartItem) => {
     totalQuantity += cartItem.quantity;
   });
   return (
