@@ -1,8 +1,18 @@
+import axios from "axios";
+import { useState, useEffect } from "react";
 import { CheckputHeader } from "./CheckoutHeader";
 import { formatMoney } from "../../utils/money";
 import "./CheckoutPage.css";
 
 export function CheckoutPage({ cart }) {
+  const [deliveryOptions, setDeliveryOptions] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("/api/delivery-options")
+      .then((res) => setDeliveryOptions(res.data));
+  }, []);
+
   return (
     <>
       <title>Checkout</title>
